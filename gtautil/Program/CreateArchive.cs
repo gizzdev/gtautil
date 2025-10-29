@@ -16,6 +16,12 @@ namespace GTAUtil
         {
             CommandLine.Parse<CreateArchiveOptions>(args, (opts, gOpts) =>
             {
+                if (opts.gtapath != null)
+                {
+                    Settings.Default.GTAFolder = opts.gtapath;
+                    Settings.Default.Save();
+                }
+
                 EnsurePath();
                 EnsureKeys();
 

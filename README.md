@@ -36,6 +36,10 @@ gtautil extractarchive --input path\to\archive.rpf --output path\to\outputfolder
 ```powershell
 gtautil createarchive --input path\to\inputfolder --output path\to\outputfolder --name dlc
 ```
+or with --gtapath to directly give gtav folder
+```powershell
+gtautil createarchive --input path\to\inputfolder --output path\to\outputfolder --gtapath path\to\gtav --name dlc
+```
 
 
 
