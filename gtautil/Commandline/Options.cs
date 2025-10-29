@@ -33,6 +33,9 @@ namespace GTAUtil
 
         [Option('n', "name", HelpText = "RPF name")]
         public string Name { get; set; }
+
+        [Option('n', "gtapath", HelpText = "GTAV Path")]
+        public string gtapath { get; set; }
     }
 
     [Verb("extractarchive")]
