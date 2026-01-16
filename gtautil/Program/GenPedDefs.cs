@@ -281,11 +281,7 @@ namespace GTAUtil
                     if(opts.FiveMFormat)
                     {
                         Directory.CreateDirectory(opts.OutputDirectory + "\\stream");
-                        string fxManifestPath = opts.OutputDirectory + "\\fxmanifest.lua";
-                        File.WriteAllText(fxManifestPath,
-@"fx_version 'cerulean'
-game 'gta5'
-");
+                        File.Create(opts.OutputDirectory + "\\__resource.lua");
                     }
                     else if(opts.AltVFormat)
                     {
@@ -443,19 +439,8 @@ game 'gta5'
                                         if (texturesUnordered.Count() > 0)
                                             padLen1 = texturesUnordered.Max(e => e.Length);
 
-                                        // แยกตัวเลขจากชื่อไฟล์ เช่น "0 namegang.ytd" -> 0
-                                        string[] textures = texturesUnordered.OrderBy(e =>
-                                        {
-                                            var fileName = Path.GetFileNameWithoutExtension(e);
-                                            string numStr = Regex.Match(fileName, @"^\d+").Value;
-                                            return numStr.Length > 0 ? int.Parse(numStr).ToString().PadLeft(padLen1, '0') : e.PadLeft(padLen1, '0');
-                                        }).ToArray();
-                                        string suffix = "_u";
-                                        if (component == Unk_884254308.PV_COMP_UPPR || component == Unk_884254308.PV_COMP_LOWR)
-                                        {
-                                            suffix = "_r";
-                                        }
-                                        string yddFileName = prefix + "_" + addonPos.ToString().PadLeft(3, '0') + suffix + ".ydd";
+                                        string[] textures = texturesUnordered.OrderBy(e => e.PadLeft(padLen1, '0')).ToArray();
+                                        string yddFileName = prefix + "_" + addonPos.ToString().PadLeft(3, '0') + "_u.ydd";
 
                                         cYddMapping[addonFiles[k]] = new Tuple<string, int, int, int, string, string>(prefix, addons[k], addonPos, addons.Count, targetDirectory, yddFileName);
 
@@ -470,17 +455,6 @@ game 'gta5'
                                         for (int l = 0; l < addonTextures.Count; l++)
                                         {
                                             var texture = new MUnk_1036962405();
-                                            if (component == Unk_884254308.PV_COMP_UPPR ||
-                                                component == Unk_884254308.PV_COMP_LOWR)
-                                            {
-                                                item.PropMask = 17;
-                                                texture.TexId = 1;
-                                            }
-                                            else
-                                            {
-                                                item.PropMask = 1;
-                                                texture.TexId = 0;
-                                            }
                                             item.ATexData.Add(texture);
 
                                             // Create componentinfo
@@ -610,17 +584,6 @@ game 'gta5'
                             {
                                 var item = new MUnk_1535046754();
                                 var texture = new MUnk_1036962405();
-                                if (component == Unk_884254308.PV_COMP_UPPR ||
-                                    component == Unk_884254308.PV_COMP_LOWR)
-                                {
-                                    item.PropMask = 17;
-                                    texture.TexId = 1;
-                                }
-                                else
-                                {
-                                    item.PropMask = 1;
-                                    texture.TexId = 0;
-                                }
                                 item.ATexData.Add(texture);
 
                                 // Create componentinfo
@@ -991,12 +954,7 @@ meta: {
                     c++;
 
                 string sourceYtdPath = folder + "\\" + origPos + "\\" + texCount + ".ytd";
-                string suffix = "_uni";
-                if (prefix == "uppr" || prefix == "lowr")
-                {
-                    suffix = "_whi"; // ถ้าใช่ เปลี่ยนเป็น whi
-                }
-                string targetYtdFile = prefix + "_diff_" + pos.ToString().PadLeft(3, '0') + "_" + c + suffix + ".ytd";
+                string targetYtdFile = prefix + "_diff_" + pos.ToString().PadLeft(3, '0') + "_" + c + "_uni.ytd";
                 string targetYtdPath = opts.OutputDirectory + "\\stream\\" + targetFileName + "^" + targetYtdFile;
 
                 File.Copy(sourceYtdPath, targetYtdPath, true);
